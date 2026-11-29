@@ -69,13 +69,13 @@ export default function FloatingContactDock({home,path,product}:Props){
     {whatsapp&&<a href={whatsapp} target="_blank" rel="noopener noreferrer"
       aria-label={product?'WhatsApp about '+product.title:'Chat with Nomaan Brothers on WhatsApp'}
       title="WhatsApp us"
-      className="group inline-flex min-h-13 min-w-13 items-center justify-center gap-2.5 rounded-full border border-white/30 bg-[#197848] px-3 text-white shadow-[0_12px_30px_rgba(0,0,0,.23)] ring-1 ring-[#14633c]/30 transition-[transform,background-color,box-shadow] duration-200 hover:-translate-y-1 hover:bg-[#116238] hover:shadow-[0_16px_36px_rgba(0,0,0,.25)] focus-visible:outline-offset-4 motion-reduce:transform-none sm:px-4">
+      className="nb-btn-tactile nb-arrow-windup group inline-flex min-h-13 min-w-13 items-center justify-center gap-2.5 rounded-full border border-white/30 bg-[#197848] px-3 text-white shadow-[0_12px_30px_rgba(0,0,0,.23)] ring-1 ring-[#14633c]/30 hover:bg-[#116238] hover:shadow-[0_16px_36px_rgba(0,0,0,.25)] focus-visible:outline-offset-4 sm:px-4">
       <MessageCircle size={23} strokeWidth={1.8}/>
       <span className="hidden text-xs font-semibold tracking-wide sm:inline">WhatsApp</span>
-      <ArrowUpRight size={13} className="hidden opacity-70 sm:block" aria-hidden="true"/>
+      <ArrowUpRight size={13} className="nb-arrow-diag hidden opacity-70 sm:block" aria-hidden="true"/>
     </a>}
     {calling&&<a href={calling} aria-label="Call Nomaan Brothers" title="Call us"
-      className="group inline-flex min-h-13 min-w-13 items-center justify-center gap-2.5 rounded-full border border-[#e8d4b7] bg-[#2c231c] px-3 text-[#f6e8d5] shadow-[0_12px_30px_rgba(0,0,0,.23)] ring-1 ring-black/20 transition-[transform,background-color,box-shadow] duration-200 hover:-translate-y-1 hover:bg-[#493626] hover:shadow-[0_16px_36px_rgba(0,0,0,.25)] focus-visible:outline-offset-4 motion-reduce:transform-none sm:px-4">
+      className="nb-btn-tactile group inline-flex min-h-13 min-w-13 items-center justify-center gap-2.5 rounded-full border border-[#e8d4b7] bg-[#2c231c] px-3 text-[#f6e8d5] shadow-[0_12px_30px_rgba(0,0,0,.23)] ring-1 ring-black/20 hover:bg-[#493626] hover:shadow-[0_16px_36px_rgba(0,0,0,.25)] focus-visible:outline-offset-4 sm:px-4">
       <Phone size={21} strokeWidth={1.8}/>
       <span className="hidden text-xs font-semibold tracking-wide sm:inline">Call now</span>
     </a>}

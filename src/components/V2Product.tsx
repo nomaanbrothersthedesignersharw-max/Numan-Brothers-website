@@ -388,8 +388,8 @@ export default function V2Product({ product, whatsappNumber, contactPhone, home,
                 <div className="mt-3 flex flex-wrap gap-2">
                   {product.sizes.map(size=><button key={size} type="button" aria-pressed={selectedSize===size}
                     onClick={()=>setSelectedSize(current=>current===size?'':size)}
-                    className={'inline-flex min-h-11 min-w-11 items-center justify-center border px-4 text-sm font-semibold transition-colors '+
-                      (selectedSize===size?'border-[#30251b] bg-[#30251b] text-white':'border-[#c7b69e] bg-white text-[#594735] hover:border-[#725839]')}>
+                    className={'nb-pill-tactile inline-flex min-h-11 min-w-11 items-center justify-center border px-4 text-sm font-semibold '+
+                      (selectedSize===size?'nb-size-pop border-[#30251b] bg-[#30251b] text-white shadow-[0_0_0_2px_rgba(212,175,55,0.35)]':'border-[#c7b69e] bg-white text-[#594735] hover:border-[#725839]')}>
                     {size}
                   </button>)}
                 </div>
@@ -412,8 +412,8 @@ export default function V2Product({ product, whatsappNumber, contactPhone, home,
               <div className="mt-8 space-y-3">
                 {contact && (
                   <a href={contact} target="_blank" rel="noopener noreferrer"
-                    className="flex min-h-14 items-center justify-between gap-4 bg-[#30251b] px-6 text-xs font-semibold uppercase tracking-[.14em] text-[#fbf3e8] transition-all hover:bg-[#765332] hover:shadow-md">
-                    <span className="inline-flex items-center gap-3"><MessageCircle size={18}/> Inquire about this design</span><ArrowUpRight size={18}/>
+                    className="nb-btn-tactile nb-arrow-windup flex min-h-14 items-center justify-between gap-4 bg-[#30251b] px-6 text-xs font-semibold uppercase tracking-[.14em] text-[#fbf3e8] hover:bg-[#765332] hover:shadow-md">
+                    <span className="inline-flex items-center gap-3"><MessageCircle size={18}/> Inquire about this design</span><ArrowUpRight size={18} className="nb-arrow-diag"/>
                   </a>
                 )}
                 {orderContact && (

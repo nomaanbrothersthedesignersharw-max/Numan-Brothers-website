@@ -114,7 +114,7 @@ export default function V2Header({ path, home, categories=[] , onNavigate }: Pro
             <Menu className="h-5 w-5" />
           </button>
         </div>
-        <V2Link href="/" onNavigate={go} className="group flex min-w-0 max-w-[52vw] shrink flex-col items-center justify-center text-center sm:max-w-[45vw] lg:max-w-none lg:items-start lg:text-left"
+        <V2Link href="/" onNavigate={go} className="nb-brand-underline group flex min-w-0 max-w-[52vw] shrink flex-col items-center justify-center text-center sm:max-w-[45vw] lg:max-w-none lg:items-start lg:text-left"
           aria-label="Nomaan Brothers, return to homepage">
           <span className="max-w-full break-words font-serif text-[clamp(1.1rem,5.5vw,1.45rem)] font-medium leading-[.95] tracking-[-0.03em] text-[#201b17] sm:text-[26px] lg:text-[30px]">{siteText(home,'nav.brand')}</span>
           <span className="max-w-full break-words text-[8px] font-semibold uppercase tracking-[.12em] text-[#997b56] sm:tracking-[.22em] lg:text-[9px]">{siteText(home,'nav.tagline')}</span>
@@ -174,8 +174,8 @@ export default function V2Header({ path, home, categories=[] , onNavigate }: Pro
                 </V2Link>
               </div>
               <div className={'grid gap-8 ' + (open === 'men' ? 'lg:grid-cols-2 xl:grid-cols-4' : 'grid-cols-2')}>
-                {getDepartment(open).groups.map(group=>({...group,items:group.items.filter(item=>visible(item.path))})).filter(group=>group.items.length>0).map((group) => (
-                  <div key={group.title}>
+                {getDepartment(open).groups.map(group=>({...group,items:group.items.filter(item=>visible(item.path))})).filter(group=>group.items.length>0).map((group, colIdx) => (
+                  <div key={group.title} className="nb-stagger-child" style={{ '--nb-stagger': colIdx + 1 } as React.CSSProperties}>
                     <h3 className="mb-4 border-b border-[#ded1bd] pb-3 font-serif text-lg text-[#24201c]">
                       {group.landingPath ? (
                         <V2Link href={group.landingPath} onNavigate={go} className="inline-flex items-center gap-1.5 transition-colors hover:text-[#936f44]">
@@ -251,7 +251,7 @@ export default function V2Header({ path, home, categories=[] , onNavigate }: Pro
     {searchOpen && (
       <div role="dialog" aria-modal="true" aria-label="Search clothing collections"
         className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-[#16110d]/70 px-3 pt-[max(1.5rem,env(safe-area-inset-top))] backdrop-blur-sm motion-safe:animate-[nb-fade-in_180ms_ease-out_both] sm:px-4 sm:pt-[12vh]">
-          <div className="max-h-[calc(100svh-2.5rem)] w-full min-w-0 max-w-2xl overflow-y-auto bg-[#fbf8f2] p-4 shadow-2xl min-[360px]:p-6 md:p-9">
+          <div className="nb-modal-stage max-h-[calc(100svh-2.5rem)] w-full min-w-0 max-w-2xl overflow-y-auto bg-[#fbf8f2] p-4 shadow-2xl min-[360px]:p-6 md:p-9">
             <div className="mb-7 flex min-w-0 items-center justify-between gap-3">
               <h2 className="min-w-0 break-words font-serif text-[clamp(1.5rem,6vw,1.875rem)]">{siteText(home,'nav.searchTitle')}</h2>
               <button type="button" aria-label="Close search" onClick={closeAll} className="flex h-11 w-11 items-center justify-center"><X/></button>

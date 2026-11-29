@@ -101,11 +101,11 @@ export default function V2Home({ products, home, categories=[], onNavigate }: Pr
               {home.heroSubtitle}
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <V2Link href="/men" onNavigate={onNavigate} className="inline-flex min-h-12 items-center gap-4 border border-[#f1dfbd] bg-[#e9d2ad] px-7 py-3 text-[11px] font-bold uppercase tracking-[.12em] text-[#281f16] transition-colors hover:bg-[#fff1d8]">
-                {siteText(home,'home.heroMen')} <ArrowUpRight size={17}/>
+              <V2Link href="/men" onNavigate={onNavigate} className="nb-btn-tactile nb-arrow-windup inline-flex min-h-12 items-center gap-4 border border-[#f1dfbd] bg-[#e9d2ad] px-7 py-3 text-[11px] font-bold uppercase tracking-[.12em] text-[#281f16] hover:bg-[#fff1d8]">
+                {siteText(home,'home.heroMen')} <ArrowUpRight size={17} className="nb-arrow-diag"/>
               </V2Link>
-              <V2Link href="/kids" onNavigate={onNavigate} className="inline-flex min-h-12 items-center gap-4 border border-white/50 px-7 py-3 text-[11px] font-semibold uppercase tracking-[.12em] text-white transition-colors hover:bg-white/10">
-                {siteText(home,'home.heroKids')} <ArrowRight size={17}/>
+              <V2Link href="/kids" onNavigate={onNavigate} className="nb-btn-tactile nb-arrow-windup inline-flex min-h-12 items-center gap-4 border border-white/50 px-7 py-3 text-[11px] font-semibold uppercase tracking-[.12em] text-white hover:bg-white/10">
+                {siteText(home,'home.heroKids')} <ArrowRight size={17} className="nb-arrow-icon"/>
               </V2Link>
             </div>
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-semibold uppercase tracking-[.12em] text-[#e6cfa9]">

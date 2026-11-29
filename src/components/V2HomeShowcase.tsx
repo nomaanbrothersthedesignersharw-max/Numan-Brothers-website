@@ -4,6 +4,7 @@ import { optimizedImageUrl, type CmsCategoryRow, type CmsHome } from '../lib/cms
 import { siteText } from '../lib/siteContent';
 import { type CatalogProduct, productImage, productPath, productsForCollection } from '../storefront/catalog';
 import { toggleShortlistItem, useShortlist } from '../storefront/shortlist';
+import { launchShortlistArc } from '../lib/arcFlight';
 import V2Link from './V2Link';
 import V2Reveal from './V2Reveal';
 
@@ -40,6 +41,7 @@ const formatInr = (n: number) =>
 
 export default function V2HomeShowcase({ products, home, categories = [], onNavigate }: Props) {
   const [activeTab, setActiveTab] = useState<string>('all');
+  const [burstId, setBurstId] = useState<string | null>(null);
   const shortlist = useShortlist();
 
   const tiles = useMemo(() => {
@@ -152,9 +154,9 @@ export default function V2HomeShowcase({ products, home, categories = [], onNavi
               <V2Link
                 href="/men"
                 onNavigate={onNavigate}
-                className="inline-flex min-h-11 items-center gap-2.5 bg-[#29221b] px-6 text-[11px] font-bold uppercase tracking-[.14em] text-[#f9eedc] transition-colors hover:bg-[#5e462d]"
+                className="nb-btn-tactile nb-arrow-windup inline-flex min-h-11 items-center gap-2.5 bg-[#29221b] px-6 text-[11px] font-bold uppercase tracking-[.14em] text-[#f9eedc] hover:bg-[#5e462d]"
               >
-                Explore full catalogue <ArrowUpRight size={16} />
+                Explore full catalogue <ArrowUpRight size={16} className="nb-arrow-diag" />
               </V2Link>
             </div>
 
@@ -174,7 +176,7 @@ export default function V2HomeShowcase({ products, home, categories = [], onNavi
                       aria-selected={selected}
                       onClick={() => setActiveTab(tab.key)}
                       className={
-                        'min-h-10 shrink-0 rounded-full border px-5 text-[11px] font-semibold uppercase tracking-[.12em] transition-colors ' +
+                        'nb-pill-tactile min-h-10 shrink-0 rounded-full border px-5 text-[11px] font-semibold uppercase tracking-[.12em] ' +
                         (selected
                           ? 'border-[#29221b] bg-[#29221b] text-[#f9eedc]'
                           : 'border-[#d4c3aa] bg-[#fbf8f2] text-[#5e4e3d] hover:border-[#9e7d52] hover:text-[#29221b]')
@@ -187,7 +189,7 @@ export default function V2HomeShowcase({ products, home, categories = [], onNavi
               </div>
             )}
 
-            <div className="nb-responsive-grid grid grid-cols-2 gap-x-3.5 gap-y-8 md:grid-cols-3 md:gap-x-6 md:gap-y-11 lg:grid-cols-4">
+            <div className="nb-responsive-grid nb-grid-stage grid grid-cols-2 gap-x-3.5 gap-y-8 md:grid-cols-3 md:gap-x-6 md:gap-y-11 lg:grid-cols-4">
               {visibleProducts.map((product, index) => {
                 const primaryImg = productImage(product);
                 const secondaryImg =
@@ -206,9 +208,17 @@ export default function V2HomeShowcase({ products, home, categories = [], onNavi
                         type="button"
                         aria-label={saved ? `Remove ${product.title} from shortlist` : `Save ${product.title} to shortlist`}
                         aria-pressed={saved}
-                        onClick={() => toggleShortlistItem(product)}
+                        data-burst={burstId === product.id ? 'true' : undefined}
+                        onClick={(e) => {
+                          toggleShortlistItem(product);
+                          if (!saved) {
+                            setBurstId(product.id);
+                            launchShortlistArc(e.currentTarget);
+                            window.setTimeout(() => setBurstId((cur) => (cur === product.id ? null : cur)), 500);
+                          }
+                        }}
                         className={
-                          'absolute right-2.5 top-2.5 z-10 flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur-md transition-colors sm:right-3 sm:top-3 sm:h-10 sm:w-10 ' +
+                          'nb-pill-tactile nb-ring-burst absolute right-2.5 top-2.5 z-10 flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur-md sm:right-3 sm:top-3 sm:h-10 sm:w-10 ' +
                           (saved
                             ? 'border-[#e5c69d] bg-[#211b17] text-[#f3dfc0]'
                             : 'border-white/60 bg-white/85 text-[#352b20] hover:bg-white')
@@ -251,12 +261,12 @@ export default function V2HomeShowcase({ products, home, categories = [], onNavi
                           )}
 
                           {product.customizable && (
-                            <span className="absolute left-2.5 top-2.5 rounded-full border border-[#e6cda2]/80 bg-[#211b17]/80 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[.14em] text-[#f6e3c2] backdrop-blur-sm sm:left-3 sm:top-3">
+                            <span className="nb-shimmer-gold absolute left-2.5 top-2.5 rounded-full border border-[#e6cda2]/80 bg-[#211b17]/80 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[.14em] text-[#f6e3c2] backdrop-blur-sm sm:left-3 sm:top-3">
                               Customizable
                             </span>
                           )}
 
-                          <span className="absolute bottom-3 right-3 hidden h-10 w-10 items-center justify-center rounded-full bg-[#f8f3e9]/95 text-[#352b20] opacity-0 shadow-sm transition-all duration-300 group-hover:opacity-100 sm:flex">
+                          <span className="nb-arc-corner absolute bottom-3 right-3 hidden h-10 w-10 items-center justify-center rounded-full bg-[#f8f3e9]/95 text-[#352b20] shadow-sm sm:flex">
                             <ArrowUpRight size={18} />
                           </span>
                         </div>

@@ -36,9 +36,10 @@ export default function ShortlistDrawer({ whatsappNumber, onNavigate }: Props) {
       {items.length > 0 && (
         <button
           type="button"
+          data-shortlist-trigger="true"
           onClick={() => setOpen(true)}
           aria-label={`Open showroom shortlist (${items.length} saved)`}
-          className="fixed bottom-[calc(.9rem+env(safe-area-inset-bottom))] right-[calc(.75rem+env(safe-area-inset-right))] z-40 inline-flex min-h-12 items-center gap-2 rounded-full border border-[#e5c69d] bg-[#211b17] px-4 text-xs font-semibold text-[#fbf3e6] shadow-[0_12px_30px_rgba(0,0,0,.28)] transition-transform hover:-translate-y-0.5 [@media(max-height:460px)]:hidden sm:bottom-6 sm:right-6"
+          className="nb-btn-tactile fixed bottom-[calc(.9rem+env(safe-area-inset-bottom))] right-[calc(.75rem+env(safe-area-inset-right))] z-40 inline-flex min-h-12 items-center gap-2 rounded-full border border-[#e5c69d] bg-[#211b17] px-4 text-xs font-semibold text-[#fbf3e6] shadow-[0_12px_30px_rgba(0,0,0,.28)] [@media(max-height:460px)]:hidden sm:bottom-6 sm:right-6"
         >
           <Bookmark size={16} className="fill-[#e5c69d] text-[#e5c69d]" />
           <span>Shortlist ({items.length})</span>
@@ -48,7 +49,7 @@ export default function ShortlistDrawer({ whatsappNumber, onNavigate }: Props) {
       {open && (
         <div className="fixed inset-0 z-[85] flex justify-end bg-black/55 backdrop-blur-xs" role="dialog" aria-modal="true" aria-label="Showroom Shortlist">
           <button type="button" aria-label="Close shortlist" className="flex-1 cursor-default" onClick={() => setOpen(false)} />
-          <div className="flex h-full w-[min(92vw,420px)] flex-col bg-[#fbf8f2] text-[#29221c] shadow-2xl">
+          <div className="nb-modal-stage flex h-full w-[min(92vw,420px)] flex-col bg-[#fbf8f2] text-[#29221c] shadow-2xl">
             <div className="flex items-center justify-between border-b border-[#e5d8c5] px-5 py-4">
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-[.22em] text-[#9c784c]">Showroom Shortlist</p>

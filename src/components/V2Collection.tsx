@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, Bookmark, MapPin, SlidersHorizontal, Sparkles
 import { CatalogProduct, productImage, productPath, productsForCollection } from '../storefront/catalog';
 import { CollectionRoute, getDepartment, getRelatedCollectionLinks } from '../storefront/navigation';
 import { toggleShortlistItem, useShortlist } from '../storefront/shortlist';
+import { launchShortlistArc } from '../lib/arcFlight';
 import type { CatalogueSort } from '../lib/catalogQueries';
 import V2Link from './V2Link';
 import V2Reveal from './V2Reveal';
@@ -18,7 +19,7 @@ interface Props { route: CollectionRoute; products: CatalogProduct[]; bannerImag
   onNavigate: (path: string) => void;home?:CmsHome;categories?:CmsCategoryRow[]; }
 export function V2ProductGrid({ products, onNavigate,home }: { products: CatalogProduct[]; onNavigate: (path: string) => void;home?:CmsHome }) {
   const shortlist = useShortlist();
-  return <div className="nb-responsive-grid grid grid-cols-1 gap-x-4 gap-y-9 min-[360px]:grid-cols-2 md:grid-cols-3 md:gap-x-6 md:gap-y-12 lg:grid-cols-4">
+  return <div className="nb-responsive-grid nb-grid-stage grid grid-cols-1 gap-x-4 gap-y-9 min-[360px]:grid-cols-2 md:grid-cols-3 md:gap-x-6 md:gap-y-12 lg:grid-cols-4">
     {products.map((product, index) => {
       const saved = shortlist.some((item) => item.id === product.id);
       return (
@@ -28,8 +29,11 @@ export function V2ProductGrid({ products, onNavigate,home }: { products: Catalog
             type="button"
             aria-label={saved ? `Remove ${product.title} from shortlist` : `Save ${product.title} to shortlist`}
             aria-pressed={saved}
-            onClick={() => toggleShortlistItem(product)}
-            className={'absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full border backdrop-blur-md transition-colors ' +
+            onClick={(e) => {
+              toggleShortlistItem(product);
+              if (!saved) launchShortlistArc(e.currentTarget);
+            }}
+            className={'nb-pill-tactile absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full border backdrop-blur-md ' +
               (saved ? 'border-[#e5c69d] bg-[#211b17] text-[#f3dfc0]' : 'border-white/50 bg-white/80 text-[#352b20] hover:bg-white')}
           >
             <Bookmark size={16} className={saved ? 'fill-current' : ''} />
@@ -39,7 +43,7 @@ export function V2ProductGrid({ products, onNavigate,home }: { products: Catalog
               {productImage(product) ? <img src={optimizedImageUrl(productImage(product), 600, 80)} alt={product.title} loading="lazy" decoding="async"
                 className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.06]" /> :
                 <div className="flex h-full items-center justify-center font-serif text-3xl italic text-[#9a8668]">Nomaan</div>}
-              <span className="absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-[#f8f3e9]/95 text-[#352b20] opacity-0 transition-all duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"><ArrowUpRight size={19}/></span>
+              <span className="nb-arc-corner absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-[#f8f3e9]/95 text-[#352b20]"><ArrowUpRight size={19}/></span>
             </div>
             <p className="mt-4 text-[9px] font-semibold uppercase tracking-[.18em] text-[#a17e4f]">{siteText(home,'footer.brand')}</p>
             <h3 className="mt-1.5 line-clamp-2 break-words font-serif text-base leading-snug text-[#2d271f] md:text-xl">{product.title}</h3>
