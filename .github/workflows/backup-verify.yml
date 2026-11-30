@@ -30,7 +30,7 @@ jobs:
           --health-retries 10
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install PostgreSQL client
         run: sudo apt-get update && sudo apt-get install -y postgresql-client
@@ -58,7 +58,7 @@ jobs:
 
       - name: Upload encrypted backup artifact
         if: ${{ secrets.SUPABASE_DB_URL != '' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: nomaan-brothers-db-backup-${{ github.run_id }}
           path: backups/*.sql.gz
